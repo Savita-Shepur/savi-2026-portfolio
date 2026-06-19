@@ -14,6 +14,7 @@ import { createSupabaseServer } from "@/lib/supabase/server";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { ChangePassword } from "@/components/admin/change-password";
 
 async function countOf(
   supabase: Awaited<ReturnType<typeof createSupabaseServer>>,
@@ -109,6 +110,8 @@ export default async function AdminDashboard() {
           </Card>
         </Link>
       </div>
+
+      <ChangePassword />
     </div>
   );
 }
