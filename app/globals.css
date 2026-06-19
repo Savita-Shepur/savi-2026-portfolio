@@ -1,0 +1,226 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* ============================================================
+     INDIGO IDE — sleek, editor-like developer identity.
+     Deep blue-black canvas · electric indigo + violet · grotesk + mono.
+     Brand "slots" drive gradients/glows:
+       --brand-amber  = INDIGO  (primary glow)
+       --brand-coral  = VIOLET  (secondary)
+       --brand-emerald = GREEN  ("available"/success)
+     ============================================================ */
+  :root {
+    --background: 222 32% 95%; /* slightly deeper so white cards lift off it */
+    --foreground: 222 32% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 32% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 32% 12%;
+
+    --primary: 243 62% 53%; /* indigo-600 — AA with white */
+    --primary-foreground: 220 33% 98%;
+
+    --secondary: 222 26% 91%;
+    --secondary-foreground: 222 32% 20%;
+
+    --muted: 222 22% 92%;
+    --muted-foreground: 222 12% 40%;
+
+    --accent: 243 62% 53%; /* indigo */
+    --accent-foreground: 220 33% 98%;
+
+    --destructive: 0 64% 44%;
+    --destructive-foreground: 220 33% 98%;
+
+    --border: 222 20% 85%;
+    --input: 222 20% 85%;
+    --ring: 243 62% 53%;
+
+    --brand-amber: 243 62% 52%; /* indigo (contrast-safe on light) */
+    --brand-coral: 258 60% 56%; /* violet */
+    --brand-emerald: 150 52% 34%; /* green */
+
+    --grid-line: 239 55% 52%;
+    --grid-alpha: 0.05;
+
+    --radius: 0.7rem;
+  }
+
+  .dark {
+    --background: 222 43% 6%; /* deep blue-black #0b0e16 */
+    --foreground: 220 22% 92%;
+
+    --card: 222 32% 10%;
+    --card-foreground: 220 22% 92%;
+
+    --popover: 222 34% 9%;
+    --popover-foreground: 220 22% 92%;
+
+    --primary: 243 72% 60%; /* electric indigo, white text passes */
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 222 24% 16%;
+    --secondary-foreground: 220 22% 90%;
+
+    --muted: 222 20% 16%;
+    --muted-foreground: 220 14% 66%;
+
+    --accent: 239 90% 75%; /* indigo-400 glow accent */
+    --accent-foreground: 222 43% 8%;
+
+    --destructive: 0 72% 56%;
+    --destructive-foreground: 220 22% 95%;
+
+    --border: 222 22% 18%;
+    --input: 222 22% 18%;
+    --ring: 239 90% 75%;
+
+    --brand-amber: 239 90% 75%; /* indigo-400 */
+    --brand-coral: 258 90% 78%; /* violet-400 */
+    --brand-emerald: 150 60% 56%; /* green */
+
+    --grid-line: 239 80% 72%;
+    --grid-alpha: 0.07;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings:
+      "rlig" 1,
+      "calt" 1;
+  }
+
+  /* Fixed editor-style grid + a soft indigo aura — sleek, never flat */
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background-image:
+      radial-gradient(
+        60% 50% at 50% -8%,
+        hsl(var(--brand-amber) / 0.12),
+        transparent 70%
+      ),
+      linear-gradient(
+        hsl(var(--grid-line) / var(--grid-alpha)) 1px,
+        transparent 1px
+      ),
+      linear-gradient(
+        90deg,
+        hsl(var(--grid-line) / var(--grid-alpha)) 1px,
+        transparent 1px
+      );
+    background-size:
+      100% 100%,
+      44px 44px,
+      44px 44px;
+    -webkit-mask-image: radial-gradient(
+      ellipse 130% 90% at 50% 0%,
+      #000 30%,
+      transparent 92%
+    );
+    mask-image: radial-gradient(
+      ellipse 130% 90% at 50% 0%,
+      #000 30%,
+      transparent 92%
+    );
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+
+  :target {
+    scroll-margin-top: 6rem;
+  }
+
+  ::selection {
+    background: hsl(var(--primary) / 0.85);
+    color: hsl(var(--primary-foreground));
+  }
+
+  ::-webkit-scrollbar {
+    width: 11px;
+    height: 11px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--border));
+    border-radius: 9999px;
+    border: 3px solid hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--primary) / 0.55);
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
+  }
+}
+
+@layer components {
+  .text-gradient {
+    @apply bg-brand-gradient bg-clip-text text-transparent;
+  }
+
+  .glass {
+    background: hsl(var(--card) / 0.7);
+    backdrop-filter: blur(14px) saturate(140%);
+    -webkit-backdrop-filter: blur(14px) saturate(140%);
+    border: 1px solid hsl(var(--border) / 0.8);
+  }
+
+  .section {
+    @apply scroll-mt-24 py-20 sm:py-28;
+  }
+
+  .hr-gradient {
+    height: 1px;
+    background: linear-gradient(
+      to right,
+      transparent,
+      hsl(var(--border)),
+      transparent
+    );
+  }
+
+  .bg-grid {
+    background-image:
+      linear-gradient(hsl(var(--grid-line) / 0.07) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--grid-line) / 0.07) 1px, transparent 1px);
+    background-size: 44px 44px;
+  }
+}
+
+@layer utilities {
+  .balance {
+    text-wrap: balance;
+  }
+  .pretty {
+    text-wrap: pretty;
+  }
+}
